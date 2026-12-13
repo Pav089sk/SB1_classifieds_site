@@ -1,3 +1,24 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from users.models import CustomUser
 
-# Register your models here.
+
+@admin.register(CustomUser)
+class CustomUserAdmin(UserAdmin):
+    filter_horizontal = ('groups',)
+    ordering = ('email',)
+    list_display = ('email', 'is_staff', 'is_active', 'role')
+    search_fields = ('email',)
+    list_filter = ('is_staff', 'is_active')
+    fieldsets = (
+        (None, {'fields': ('email', 'password')}),
+        ('Личные данные', {'fields': ('image',)}),
+        ('Права доступа', {'fields': ('is_active', 'groups', 'is_staff', 'is_superuser', 'role')}),
+    )
+    add_fieldsets = (
+        (None, {
+            'classes': ('wide',),
+            'fields': ('email', 'password1', 'password2'),
+        }),
+    )
+
