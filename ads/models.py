@@ -11,8 +11,8 @@ class Ad(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')
 
     class Meta:
-        verbose_name = "Товар"
-        verbose_name_plural = "Товары"
+        verbose_name = "Объявление"
+        verbose_name_plural = "Объявления"
         ordering = ['-created_at']
 
     def __str__(self):

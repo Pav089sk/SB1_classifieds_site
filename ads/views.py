@@ -5,7 +5,7 @@ from ads.paginators import ListPaginator
 from django_filters import rest_framework as filters
 from ads.models import Ad, Review
 from ads.filters import AdFilter
-
+from users.permissions import IsOwner, IsAdmin
 
 
 class AdViewSet(viewsets.ModelViewSet):
@@ -18,10 +18,10 @@ class AdViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action == 'list':
             permission_classes = [AllowAny]
-        elif self.action == 'create':
+        elif self.action in ('create', 'retrieve'):
             permission_classes = [IsAuthenticated]
-        else:  # retrieve, update, partial_update, destroy — уточним на этапе permissions
-            permission_classes = [AllowAny]
+        else:
+            permission_classes = [IsAuthenticated, IsOwner | IsAdmin]
         return [permission() for permission in permission_classes]
 
 class ReviewViewSet(viewsets.ModelViewSet):
@@ -33,8 +33,8 @@ class ReviewViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ('list', 'retrieve', 'create'):
             permission_classes = [IsAuthenticated]
-        else:  # update, partial_update, destroy — уточним на этапе permissions
-            permission_classes = [IsAuthenticated]
+        else:
+            permission_classes = [IsAuthenticated, IsOwner | IsAdmin]
         return [permission() for permission in permission_classes]
 
     def perform_create(self, serializer):
