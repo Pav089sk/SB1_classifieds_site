@@ -1,14 +1,14 @@
-from rest_framework import serializers
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
+from rest_framework import serializers
 
 User = get_user_model()
+
 
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'first_name', 'last_name', 'phone', 'email', 'image']
-
+        fields = ["id", "first_name", "last_name", "phone", "email", "image"]
 
 
 class RegisterUserSerializer(serializers.ModelSerializer):
@@ -16,7 +16,7 @@ class RegisterUserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ['id', 'first_name', 'last_name', 'phone', 'email', 'image', 'password']
+        fields = ["id", "first_name", "last_name", "phone", "email", "image", "password"]
 
     def create(self, validated_data):
         return User.objects.create_user(**validated_data)
@@ -25,3 +25,6 @@ class RegisterUserSerializer(serializers.ModelSerializer):
         validate_password(value)
         return value
 
+
+class ResetPasswordSerializer(serializers.Serializer):
+    email = serializers.EmailField()

@@ -1,14 +1,15 @@
+import os
 from datetime import timedelta
 from pathlib import Path
-import os
+
 from dotenv import load_dotenv
 
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_URL = "/media/"
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
@@ -31,6 +32,7 @@ INSTALLED_APPS = [
     "corsheaders",
     "drf_yasg",
     "rest_framework_simplejwt",
+    "djoser",
 ]
 
 MIDDLEWARE = [
@@ -67,13 +69,13 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv("POSTGRES_NAME"),
-        'USER': os.getenv("POSTGRES_USER"),
-        'PASSWORD': os.getenv("POSTGRES_PASSWORD"),
-        'HOST': os.getenv("DB_HOST"),
-        'PORT': os.getenv("DB_PORT")
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.getenv("POSTGRES_NAME"),
+        "USER": os.getenv("POSTGRES_USER"),
+        "PASSWORD": os.getenv("POSTGRES_PASSWORD"),
+        "HOST": os.getenv("DB_HOST"),
+        "PORT": os.getenv("DB_PORT"),
     }
 }
 
@@ -106,21 +108,36 @@ USE_TZ = True
 STATIC_URL = "static/"
 
 
-
 MAILERS = {
     "default": {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        # Для реальной отправки — раскомментировать BACKEND ниже, OPTIONS, DEFAULT_FROM_EMAIL
+        # Внести данные в .env
+        # "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        # "OPTIONS": {
+        #     "host": os.getenv('EMAIL_HOST'),
+        #     "port": int(os.getenv('EMAIL_PORT', 465)),
+        #     "use_tls": os.getenv('EMAIL_USE_TLS', 'False').lower() == 'true',
+        #     "use_ssl": os.getenv('EMAIL_USE_SSL', 'True').lower() == 'true',
+        #     "username": os.getenv('EMAIL_HOST_USER'),
+        #     "password": os.getenv('EMAIL_HOST_PASSWORD'),
+        # },
     },
+}
+# DEFAULT_FROM_EMAIL = os.getenv("EMAIL_HOST_USER")
+
+DJOSER = {
+    "PASSWORD_RESET_CONFIRM_URL": "reset_password_confirm/{uid}/{token}",
 }
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
 }
 
 # Настройки срока действия токенов
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=15),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=1),
 }
