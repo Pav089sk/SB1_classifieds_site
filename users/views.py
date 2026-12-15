@@ -14,15 +14,20 @@ User = get_user_model()
 
 
 class ProfileView(RetrieveUpdateDestroyAPIView):
+    """Профиль текущего пользователя."""
+
     serializer_class = UserSerializer
     queryset = User.objects.all()
     permission_classes = [IsAuthenticated]
 
     def get_object(self):
+        """Возвращает профиль именно текущего пользователя"""
         return self.request.user
 
 
 class RegisterView(CreateAPIView):
+    """Регистрация нового пользователя."""
+
     serializer_class = RegisterUserSerializer
     permission_classes = [AllowAny]
 
@@ -30,6 +35,7 @@ class RegisterView(CreateAPIView):
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def reset_password(request):
+    """Запускает процедуру сброса пароля."""
     email = request.data.get("email")
     try:
         user = User.objects.get(email=email)

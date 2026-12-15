@@ -1,7 +1,9 @@
 import pytest
 from django.contrib.auth import get_user_model
+
 from ads.models import Ad, Review
 from users.models import CustomUser
+
 
 @pytest.fixture
 def user1():
@@ -18,6 +20,7 @@ def admin1():
         first_name="Pavel", last_name="Pavlov", email="admin1@mail.ru", password="Qwerty123!", role=CustomUser.ADMIN
     )
 
+
 @pytest.fixture
 def ad_user1(user1):
     return Ad.objects.create(
@@ -27,6 +30,7 @@ def ad_user1(user1):
         author=user1,
     )
 
+
 @pytest.fixture
 def ad_admin1(admin1):
     return Ad.objects.create(
@@ -35,6 +39,7 @@ def ad_admin1(admin1):
         description="Продаю новый телефон",
         author=admin1,
     )
+
 
 @pytest.fixture
 def review_user1(user1, ad_user1):
