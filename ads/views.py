@@ -25,6 +25,9 @@ class AdViewSet(viewsets.ModelViewSet):
             permission_classes = [IsAuthenticated, IsOwner | IsAdmin]
         return [permission() for permission in permission_classes]
 
+    def perform_create(self, serializer):
+        serializer.save(author=self.request.user)
+
 
 class ReviewViewSet(viewsets.ModelViewSet):
     serializer_class = ReviewSerializer
