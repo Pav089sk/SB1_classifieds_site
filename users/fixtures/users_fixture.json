@@ -1,0 +1,97 @@
+[
+  {
+    "model": "users.customuser",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1500000$wRpz2rPbL3ZPkEtmyKOIjL$CsJcRbet5Qa6lQo8JQf0Yy9FiGchDZY+2oIrQtO0k9M=",
+      "last_login": "2026-12-13T12:51:35.640Z",
+      "is_superuser": true,
+      "first_name": "",
+      "last_name": "",
+      "phone": null,
+      "email": "admin@admin.com",
+      "role": "user",
+      "image": "",
+      "is_active": true,
+      "is_staff": true,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.customuser",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1500000$5wJBCVAZy9M5ZilToiZUo4$e4nFA2TKeTRrdUCjqTwNqLsZCtIx3sibpqyB3XOSwRg=",
+      "last_login": "2026-12-14T15:15:21.625Z",
+      "is_superuser": false,
+      "first_name": "Иван",
+      "last_name": "Иванов",
+      "phone": null,
+      "email": "user@example.com",
+      "role": "user",
+      "image": "",
+      "is_active": true,
+      "is_staff": false,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.customuser",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1500000$5t6frEj0tsEeKi2eeqLzUA$OMHCm9AkCz+jwZg0dBfX1veHcWf9VUANYyH4tELXvuk=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Админ",
+      "last_name": "Админов",
+      "phone": null,
+      "email": "admin@mail.ru",
+      "role": "admin",
+      "image": "",
+      "is_active": true,
+      "is_staff": false,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.customuser",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$1500000$HdcpvZ8WHo624dYUrErtrt$0pgzHYwlcvhJYbYakz78GUwVeJs9e6pvX8t2xUVp8hY=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Иван",
+      "last_name": "Иванов",
+      "phone": null,
+      "email": "user1@mail.ru",
+      "role": "user",
+      "image": "",
+      "is_active": true,
+      "is_staff": false,
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.customuser",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$1500000$nlV8emqgCECkdW2DjdsfrJ$CiKfhZ028f+8JeQSyeQlnnMQfZBButxipEwVEONOVn8=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Пётр",
+      "last_name": "Петров",
+      "phone": null,
+      "email": "user2@mail.ru",
+      "role": "user",
+      "image": "",
+      "is_active": true,
+      "is_staff": false,
+      "groups": [],
+      "user_permissions": []
+    }
+  }
+]
