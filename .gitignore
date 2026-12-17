@@ -218,3 +218,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# тестовые данные
+seed_data.py
+seed_ads.py
