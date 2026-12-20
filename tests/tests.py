@@ -164,3 +164,36 @@ def test_reviews_sorted_by_date_newest_first(user1, ad_user1):
     results = response.data if isinstance(response.data, list) else response.data["results"]
     assert results[0]["id"] == second.id
     assert results[1]["id"] == first.id
+
+
+@pytest.mark.django_db
+def test_user_patch_own_review(user1, ad_user1):
+    """Автор изменяет свой отзыв, происходит запись в базу данных"""
+    review = Review.objects.create(text="Старый текст", ad=ad_user1, author=user1)
+    client = APIClient()
+    client.force_authenticate(user=user1)
+    response = client.patch(f"/api/ads/{ad_user1.id}/reviews/{review.id}/", {"text": "Новый текст"}, format="json")
+    assert response.status_code == status.HTTP_200_OK
+    review.refresh_from_db()
+    assert review.text == "Новый текст"
+
+
+@pytest.mark.django_db
+def test_user_delete_own_review(user1, ad_user1):
+    """Автор может удалить свой отзыв; запись удаляется из базы данных."""
+    review = Review.objects.create(text="Мой отзыв", ad=ad_user1, author=user1)
+    client = APIClient()
+    client.force_authenticate(user=user1)
+    response = client.delete(f"/api/ads/{ad_user1.id}/reviews/{review.id}/")
+    assert response.status_code == status.HTTP_204_NO_CONTENT
+    assert Review.objects.count() == 0
+
+
+@pytest.mark.django_db
+def test_user_cannot_edit_foreign_review(user1, admin1, ad_user1):
+    """Пользователь не может изменить чужой отзыв."""
+    review = Review.objects.create(text="Чужой отзыв", ad=ad_user1, author=admin1)
+    client = APIClient()
+    client.force_authenticate(user=user1)
+    response = client.patch(f"/api/ads/{ad_user1.id}/reviews/{review.id}/", {"text": "Изменение"}, format="json")
+    assert response.status_code == status.HTTP_403_FORBIDDEN
